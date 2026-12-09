@@ -1,4 +1,4 @@
-// bakose-labs.com: small, dependency-free motion layer.
+// bkuriakose.dev: small, dependency-free motion layer.
 // Without JavaScript, or with "reduce motion" on, the page shows everything at once.
 (function () {
   "use strict";

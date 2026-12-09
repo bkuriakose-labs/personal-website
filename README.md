@@ -1,8 +1,8 @@
-# bakose-labs.com
+# bkuriakose.dev
 
 Personal website: portfolio and writing.
 
-Plain HTML and one CSS file. There is no build step and no JavaScript, and nothing is loaded from other sites.
+Plain HTML, one CSS file and one small script for animations and the light/dark switch. There is no build step and nothing is loaded from other sites. Without JavaScript, or with reduced motion turned on, the page still shows everything.
 
 ## See it locally
 

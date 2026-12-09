@@ -1,4 +1,4 @@
-/* bakose-labs.com — one stylesheet, no build step, no external requests. */
+/* bkuriakose.dev — one stylesheet, no build step, no external requests. */
 
 :root {
   --bg: #0b0f14;
@@ -115,6 +115,10 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 3p
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
 
+.who { font-family: var(--mono); font-size: 1.05rem; color: var(--text); margin: -.4rem 0 1.25rem; letter-spacing: .02em; }
+html.js .who { animation: who-in .5s ease 1.2s both; }
+@keyframes who-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { html.js .who { animation: none; } }
 .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 0 0 1.25rem; letter-spacing: -.02em; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .lead { font-size: 1.2rem; color: var(--muted); max-width: 40rem; margin: 0 0 2rem; }
