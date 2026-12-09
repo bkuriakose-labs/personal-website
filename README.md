@@ -33,7 +33,7 @@ Then go to http://localhost:8000.
 
 ## Still to do
 
-- [ ] Experience section in `index.html` (roles, years, one result each)
+- [x] Experience section in `index.html` (from the CV)
 - [ ] CV as `cv/cv.pdf`, then turn on the "Download CV" button
 - [ ] LinkedIn and email under contact
 - [ ] Hosting (GitHub Pages) and the domain
