@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My fraud model scored 99.7%. That was the problem. — bakose-labs.com</title>
+  <meta name="description" content="How future information leaks into fraud training data, and the four rules I use to keep it out.">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">bakose-labs<span>.com</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../#projects">projects</a>
+        <a href="./" aria-current="page">writing</a>
+        <a href="../#about">about</a>
+        <a href="../#contact">contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article wrap">
+      <header>
+        <a class="back" href="./">← all posts</a>
+        <h1>My fraud model scored 99.7%. That was the problem.</h1>
+        <p class="meta"><time datetime="2026-12-09">9 December 2026</time> · 6 min read · project: <a href="https://github.com/bkuriakose-labs/realtime-fraud-intelligence">realtime-fraud-intelligence</a></p>
+      </header>
+
+      <div class="body">
+        <p>
+          I'm building a real-time fraud detection platform in public: card payments stream
+          through Kafka and Spark into an Iceberg lakehouse, Redis holds live behaviour
+          features for every card and device, and a model scores each payment. This post is
+          about the step that decides whether that model is worth anything: building its
+          training data.
+        </p>
+        <p>
+          The first model I trained caught 99.7% of fraudulent payments. That number should
+          worry anyone who has worked with fraud data. Here is why it was wrong, and the four
+          rules I now follow so that offline scores mean something.
+        </p>
+
+        <h2>Why fraud models look better on paper</h2>
+        <p>
+          A model is trained on the past and used on the present. The trap is that the
+          "past" in a training table often contains information that did not exist yet at the
+          moment the decision had to be made. The model learns to use it, scores brilliantly
+          in testing, and then meets live traffic where that information isn't there.
+        </p>
+        <p>In fraud there are three usual ways this happens:</p>
+        <ul>
+          <li><strong>Features from the future.</strong> "Payments on this card in the last
+            10 minutes" computed from a finished table can include payments that had not
+            arrived when the real decision was made.</li>
+          <li><strong>Labels from the future.</strong> Fraud is reported days or weeks later,
+            when a customer disputes a charge. Training on reports that came in after the
+            training date gives the model knowledge no live system had.</li>
+          <li><strong>Two versions of the same feature.</strong> One written in SQL for
+            training and another in the live service. They drift apart quietly.</li>
+        </ul>
+
+        <h2>Rule 1: one feature definition</h2>
+        <p>
+          Every model feature is computed by a single Python function. The streaming job
+          uses it to keep Redis up to date; training calls the same function on history
+          rebuilt from Iceberg. A test replays the same stream into both paths and fails if
+          any feature differs by even one value.
+        </p>
+
+        <h2>Rule 2: features as of arrival</h2>
+        <p>
+          Payments are replayed in the order they <em>arrived</em> (the Kafka timestamp), not
+          the order they happened. Each payment only sees others that arrived at least
+          10 seconds earlier, which is the delay the streaming job needs before Redis is
+          updated. A second test deletes all later payments and checks that the earlier rows
+          don't change. If they do, something is reading the future.
+        </p>
+
+        <h2>Rule 3: labels as of the training date</h2>
+        <p>
+          Training only uses fraud reports that existed on the training date. Payments from
+          the last 30 days before that date are left out entirely, because their fraud may
+          simply not have been reported yet. Counting them as "honest" would teach the model
+          that recent fraud looks normal.
+        </p>
+
+        <h2>Rule 4: test on the future</h2>
+        <p>
+          The test set is the period <em>after</em> the training date, scored with the final
+          truth. The alert threshold is chosen on a separate validation period, never on the
+          test set. That is the closest an offline score gets to "what would have happened if
+          we had deployed it".
+        </p>
+
+        <h2>So where did 99.7% come from?</h2>
+        <p>
+          All four rules were in place, and the score was still too good. The model's top
+          feature was a mismatch between the internet country and the merchant country. When I
+          looked, the cause was my own simulator: honest customers almost never bought from
+          foreign websites or used a new device, while fraudsters nearly always did both.
+          The model hadn't learned fraud. It had learned how my data was generated.
+        </p>
+        <p>
+          I made the simulator messier, the way real customers are: honest people now shop
+          abroad, use VPNs, buy new phones and share family devices, and fraudsters sometimes
+          use local addresses and hijacked devices. I picked those rates once, before
+          retraining, and did not adjust them to get a nicer score.
+        </p>
+
+        <h2>The results now</h2>
+        <p>Trained on 27 September to 13 October, tested on 18 November to 3 December:</p>
+        <table>
+          <thead>
+            <tr><th></th><th class="num">Model</th><th class="num">Hand-written rules</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Fraudulent payments caught</td><td class="num">97.5%</td><td class="num">62.0%</td></tr>
+            <tr><td>Alerts that were really fraud</td><td class="num">88.1%</td><td class="num">30.8%</td></tr>
+            <tr><td>Honest payments wrongly flagged</td><td class="num">0.12%</td><td class="num">1.27%</td></tr>
+            <tr><td>Account takeover caught</td><td class="num">74.2%</td><td class="num">19.4%</td></tr>
+          </tbody>
+        </table>
+        <blockquote>
+          These numbers measure a simulator, not real fraud. They show the pipeline works
+          and let a model and rules be compared on the same data. They do not predict
+          performance on real payments.
+        </blockquote>
+        <p>
+          The honest weak spot is account takeover: a criminal using a real customer's own
+          device and habits. The model catches about three in four, and the test set only
+          has 93 of them, so even that estimate is rough. That's where the next round of work
+          goes.
+        </p>
+
+        <h2>What I'd tell a team</h2>
+        <p>
+          If your fraud model scores far above what similar teams report, don't celebrate
+          yet. Check three things: when each feature value would have been available, when
+          each label was known, and whether training and serving run the same code. In my
+          case, all three were fine and the leak was still there, hiding in the data
+          itself.
+        </p>
+        <p>
+          The full code, tests and decision records are on
+          <a href="https://github.com/bkuriakose-labs/realtime-fraud-intelligence">GitHub</a>.
+          Next up: a live scoring API that reads features from Redis and explains every
+          decision it makes.
+        </p>
+
+        <p style="margin-top:3rem"><a class="back" href="./">← all posts</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 bakose-labs.com · hand-written HTML, no trackers</div>
+  </footer>
+</body>
+</html>

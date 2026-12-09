@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bakose-labs.com — data platforms for AI</title>
+  <meta name="description" content="Senior data engineer with 15 years of experience building data platforms. Projects and writing on streaming, feature engineering and machine learning in production.">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">bakose-labs<span>.com</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#projects">projects</a>
+        <a href="#writing">writing</a>
+        <a href="#about">about</a>
+        <a href="#contact">contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <div class="hero">
+        <p class="prompt"><span class="sym">~/bakose-labs $</span> whoami <span class="cursor" aria-hidden="true"></span></p>
+        <h1>I build data platforms<br>that <em>AI can trust.</em></h1>
+        <p class="lead">
+          Senior data engineer, 15 years in data. I design the pipelines that turn raw
+          events into features, models and decisions — and I measure them honestly.
+        </p>
+        <div class="btns">
+          <a class="btn" href="#projects">See the projects</a>
+          <a class="btn ghost" href="https://github.com/bkuriakose-labs">GitHub</a>
+          <!-- TODO: add cv/cv.pdf, then uncomment:
+          <a class="btn ghost" href="cv/cv.pdf">Download CV</a> -->
+        </div>
+      </div>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 class="section-title" id="projects-title">projects</h2>
+        <div class="cards">
+
+          <article class="card">
+            <h3>Real-Time Financial Risk &amp; Fraud Intelligence</h3>
+            <p class="status live">● in progress — weeks 1–3 done, live scoring next</p>
+            <p>
+              Card payments stream through Kafka and Spark into an Iceberg lakehouse, while
+              Redis keeps up-to-the-second behaviour features per card and device. A fraud
+              model is trained only on information that was actually known at the time, so its
+              scores hold up when it meets new data.
+            </p>
+            <div class="metrics">
+              <div class="metric"><b>97.5%</b><span>of fraud caught</span></div>
+              <div class="metric"><b>0.12%</b><span>false-alarm rate</span></div>
+              <div class="metric"><b>62%</b><span>caught by hand-written rules</span></div>
+            </div>
+            <p class="note">
+              Measured on simulated payments, on a later time period than the model was trained on.
+              Not real bank data, and not a production system.
+            </p>
+            <ul class="tags">
+              <li>Kafka</li><li>Spark Streaming</li><li>Iceberg</li><li>Redis</li>
+              <li>XGBoost</li><li>MLflow</li><li>Docker</li><li>GitHub Actions</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://github.com/bkuriakose-labs/realtime-fraud-intelligence">code →</a>
+              <a href="blog/point-in-time-fraud-training.html">write-up →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Enterprise AI Data Intelligence Platform</h3>
+            <p class="status planned">○ planned</p>
+            <p>
+              Ask business questions in plain English and get answers from the data warehouse —
+              with the guard rails a company needs: a semantic model, column-level permissions,
+              SQL validation, cost limits, and tests that catch made-up answers.
+            </p>
+            <ul class="tags">
+              <li>LLMs</li><li>Text-to-SQL</li><li>Semantic layer</li><li>Evals</li><li>Tracing</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Industrial AI Data Platform</h3>
+            <p class="status planned">○ planned</p>
+            <p>
+              Sensor data from machines flows in, anomalies are flagged, failures are predicted,
+              and an AI assistant investigates each alert and shows the evidence behind its answer.
+            </p>
+            <ul class="tags">
+              <li>IoT</li><li>Time series</li><li>Anomaly detection</li><li>Predictive maintenance</li><li>AI agents</li>
+            </ul>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="writing" aria-labelledby="writing-title">
+        <h2 class="section-title" id="writing-title">writing</h2>
+        <ul class="posts">
+          <li>
+            <time datetime="2026-12-09">2026-12-09</time>
+            <div>
+              <a href="blog/point-in-time-fraud-training.html">My fraud model scored 99.7%. That was the problem.</a>
+              <p>How future information leaks into training data, and the four rules I use to keep it out.</p>
+            </div>
+          </li>
+        </ul>
+        <p class="note" style="margin-top:1.25rem"><a href="blog/">all posts →</a></p>
+      </section>
+
+      <section id="about" aria-labelledby="about-title" class="about">
+        <h2 class="section-title" id="about-title">about</h2>
+        <p>
+          I've spent 15 years in IT, most of it in data: building pipelines, warehouses
+          and the platforms other teams depend on. These days I focus on the part of the
+          stack that machine learning and AI stand on — clean event streams, correct
+          features, and results you can reproduce.
+        </p>
+        <p>
+          I like systems that are boring in production: idempotent writes, clear contracts
+          between teams, tests that run on every change, and numbers that are measured
+          rather than claimed.
+        </p>
+        <ul class="facts">
+          <li><b>15 yrs</b><span>in IT, mostly data</span></li>
+          <li><b>Senior / Lead</b><span>data engineering</span></li>
+          <li><b>Open to relocate</b><span>Germany · Netherlands · Nordics · Australia</span></li>
+        </ul>
+
+        <h3 style="margin-top:2.5rem">Experience</h3>
+        <div class="todo">
+          TODO: add your roles here — company, title, years, and one line on the biggest
+          result in each (numbers help). Keep it to the last 3–4 roles.
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 class="section-title" id="contact-title">contact</h2>
+        <ul class="contact-list">
+          <li><span class="k">github</span> <a href="https://github.com/bkuriakose-labs">github.com/bkuriakose-labs</a></li>
+          <!-- TODO: add these once you decide what to share publicly
+          <li><span class="k">linkedin</span> <a href="https://www.linkedin.com/in/YOUR-HANDLE">linkedin.com/in/YOUR-HANDLE</a></li>
+          <li><span class="k">email</span> <a href="mailto:you@example.com">you@example.com</a></li>
+          -->
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 bakose-labs.com · hand-written HTML, no trackers</div>
+  </footer>
+</body>
+</html>
