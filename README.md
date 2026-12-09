@@ -36,4 +36,4 @@ Then go to http://localhost:8000.
 - [x] Experience section in `index.html` (from the CV)
 - [ ] CV as `cv/cv.pdf`, then turn on the "Download CV" button
 - [ ] LinkedIn and email under contact
-- [ ] Hosting (GitHub Pages) and the domain
+- [x] Hosting: GitHub Pages at https://bkuriakose.dev (domain registered at Cloudflare; the `CNAME` file tells GitHub the address)
